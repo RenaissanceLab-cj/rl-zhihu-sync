@@ -1,53 +1,65 @@
 # rl-zhihu-sync
 
-知乎收藏夹 → 本地 Markdown。增量同步，全文保存，Obsidian 友好。
+知乎收藏夹 → 本地 Markdown。增量同步，全文保存。
+
+---
 
 ## 怎么用
 
-两种方式，选一个：
+### 如果你用 WorkBuddy（推荐，最简单）
 
-### 如果你用 WorkBuddy
+在 WorkBuddy 对话里说两句话就行：
 
-在 WorkBuddy 对话里说：
-
-> 同步知乎收藏夹 726416412 到 /Users/xxx/Obsidian/notes
-
-第一次用需要先装技能，说：
+**第一次用（装技能）：**
 
 > 帮我从 GitHub 安装 rl-zhihu-sync 技能：https://github.com/RenaissanceLab-cj/rl-zhihu-sync
 
-全程不需要碰终端。
+**每次同步：**
+
+> 同步知乎收藏夹 726416412 到 /Users/你的用户名/Obsidian/你的仓库名
+
+把数字换成你自己的收藏夹 ID，把路径换成你自己的文件夹地址。
+
+**怎么找到你自己的文件夹地址？**
+
+- **macOS**: 打开访达，找到你的 Obsidian 仓库文件夹，右键 → 按住 Option 键 → 「将"xxx"拷贝为路径名称」，然后粘贴出来
+- **Windows**: 打开资源管理器，找到你的 Obsidian 仓库文件夹，点击地址栏，复制完整路径（类似 `C:\Users\你的用户名\Documents\Obsidian`）
+
+如果不用 Obsidian，就用你希望保存到的任意文件夹路径。
 
 ### 如果你用终端
 
 ```bash
-# 安装（任选一个）
+# 1. 安装
 pip install git+https://github.com/RenaissanceLab-cj/rl-zhihu-sync.git
 
-# 同步
-zhihu-sync -c 726416412 -n "默认收藏夹" -o ~/Obsidian/notes
+# 2. 同步
+zhihu-sync -c 726416412 -n "默认收藏夹" -o "你的文件夹路径"
 ```
+
+路径格式：macOS 用 `/Users/xxx/xxx`，Windows 用 `C:\Users\xxx\xxx`。
+
+---
 
 ## 跨平台
 
 macOS / Windows / Linux 都能用。前提：
-- 装了 Python 3.10+
-- 装了 Chrome 浏览器
-- Chrome 里已登录知乎
+- Python 3.10+
+- Chrome 浏览器（已登录知乎）
 
-Windows 用户首次运行前需先**关闭 Chrome**，否则可能读不到 Cookie。
+**Windows 注意**：首次运行前先关掉 Chrome，否则可能读不到 Cookie。
+
+---
 
 ## 常见问题
 
-| 问题 | 解决 |
-|------|------|
-| Cookie 过期 | 终端里跑 `zhihu-sync -r` 刷新 |
+| 问题 | 怎么解决 |
+|------|---------|
+| Cookie 过期 | 终端跑 `zhihu-sync -r` 刷新 |
 | Windows 报错 | 关掉 Chrome 再跑 |
-| 被限流 | 加 `-d 5` 放慢速度 |
+| 下载太慢被限流 | 加 `-d 5` 放慢请求速度 |
 
-## 免责声明
-
-仅供个人学习使用。请遵守知乎服务协议。
+---
 
 ## License
 
