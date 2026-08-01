@@ -4,11 +4,21 @@
 
 ---
 
-## 怎么用
+## 第一步：找到你的收藏夹地址
+
+1. 用浏览器打开知乎，登录
+2. 点击头像 → 收藏夹 → 点进你想同步的那个收藏夹
+3. 看浏览器地址栏，类似这样：
+
+   `https://www.zhihu.com/collection/726416412`
+
+   **那一长串数字（726416412）就是你的收藏夹 ID，复制下来。**
+
+---
+
+## 第二步：同步
 
 ### 如果你用 WorkBuddy（推荐，最简单）
-
-在 WorkBuddy 对话里说两句话就行：
 
 **第一次用（装技能）：**
 
@@ -18,46 +28,39 @@
 
 > 同步知乎收藏夹 726416412 到 /Users/你的用户名/Obsidian/你的仓库名
 
-把数字换成你自己的收藏夹 ID，把路径换成你自己的文件夹地址。
+把数字换成你刚才复制的收藏夹 ID，路径换成你电脑上想保存到的文件夹。
 
-**怎么找到你自己的文件夹地址？**
-
-- **macOS**: 打开访达，找到你的 Obsidian 仓库文件夹，右键 → 按住 Option 键 → 「将"xxx"拷贝为路径名称」，然后粘贴出来
-- **Windows**: 打开资源管理器，找到你的 Obsidian 仓库文件夹，点击地址栏，复制完整路径（类似 `C:\Users\你的用户名\Documents\Obsidian`）
-
-如果不用 Obsidian，就用你希望保存到的任意文件夹路径。
+**文件夹路径怎么找？**
+- **macOS**：访达里找到目标文件夹，右键 → 按住 Option →「将"xxx"拷贝为路径名称」
+- **Windows**：资源管理器里点进目标文件夹，点击地址栏，全选复制
 
 ### 如果你用终端
 
 ```bash
-# 1. 安装
+# 安装
 pip install git+https://github.com/RenaissanceLab-cj/rl-zhihu-sync.git
 
-# 2. 同步
-zhihu-sync -c 726416412 -n "默认收藏夹" -o "你的文件夹路径"
+# 同步
+zhihu-sync -c 你的收藏夹ID -n "默认收藏夹" -o "你的文件夹路径"
 ```
-
-路径格式：macOS 用 `/Users/xxx/xxx`，Windows 用 `C:\Users\xxx\xxx`。
 
 ---
 
 ## 跨平台
 
-macOS / Windows / Linux 都能用。前提：
-- Python 3.10+
-- Chrome 浏览器（已登录知乎）
+macOS / Windows / Linux 都行。前提：Python 3.10+，Chrome 已登录知乎。
 
-**Windows 注意**：首次运行前先关掉 Chrome，否则可能读不到 Cookie。
+**Windows**：首次运行前先关掉 Chrome。
 
 ---
 
 ## 常见问题
 
-| 问题 | 怎么解决 |
-|------|---------|
-| Cookie 过期 | 终端跑 `zhihu-sync -r` 刷新 |
-| Windows 报错 | 关掉 Chrome 再跑 |
-| 下载太慢被限流 | 加 `-d 5` 放慢请求速度 |
+| 问题 | 解决 |
+|------|------|
+| Cookie 过期 | 终端跑 `zhihu-sync -r` |
+| Windows 报错 | 关 Chrome 再跑 |
+| 被限流 | 加 `-d 5` |
 
 ---
 
