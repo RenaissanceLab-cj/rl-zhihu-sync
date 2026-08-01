@@ -8,11 +8,7 @@
 
 1. 用浏览器打开知乎，登录
 2. 点击头像 → 收藏夹 → 点进你想同步的那个收藏夹
-3. 看浏览器地址栏，类似这样：
-
-   `https://www.zhihu.com/collection/726416412`
-
-   **那一长串数字（726416412）就是你的收藏夹 ID，复制下来。**
+3. 把地址栏的整个网址复制下来。类似 `https://www.zhihu.com/collection/xxxxx` 这样，直接全选复制就行。
 
 ---
 
@@ -26,9 +22,9 @@
 
 **每次同步：**
 
-> 同步知乎收藏夹 726416412 到 /Users/你的用户名/Obsidian/你的仓库名
+> 同步知乎收藏夹 https://www.zhihu.com/collection/xxxxx 到 /Users/你的用户名/Obsidian/你的仓库名
 
-把数字换成你刚才复制的收藏夹 ID，路径换成你电脑上想保存到的文件夹。
+把网址换成你刚才复制的，路径换成你电脑上想保存到的文件夹。
 
 **文件夹路径怎么找？**
 - **macOS**：访达里找到目标文件夹，右键 → 按住 Option →「将"xxx"拷贝为路径名称」
@@ -41,7 +37,7 @@
 pip install git+https://github.com/RenaissanceLab-cj/rl-zhihu-sync.git
 
 # 同步
-zhihu-sync -c 你的收藏夹ID -n "默认收藏夹" -o "你的文件夹路径"
+zhihu-sync -c https://www.zhihu.com/collection/xxxxx -n "默认收藏夹" -o "你的文件夹路径"
 ```
 
 ---
