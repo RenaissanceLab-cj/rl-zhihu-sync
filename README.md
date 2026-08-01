@@ -61,9 +61,19 @@ zhihu-sync --config my_config.json
 }
 ```
 
-### WorkBuddy 模式
+### WorkBuddy 用户
 
-如果你在用 [WorkBuddy](https://workbuddy.ai)，可以安装 `rl-zhihu-sync` 技能包，直接在对话里说「同步知乎」即可。
+如果你在用 [WorkBuddy](https://workbuddy.ai)，不需要 pip 安装：
+
+1. 在 WorkBuddy 对话里说：
+
+   > 帮我从 GitHub 安装 rl-zhihu-sync 技能：https://github.com/RenaissanceLab-cj/rl-zhihu-sync
+
+2. 安装完成后，直接说「同步知乎」并提供收藏夹 ID 和输出目录即可，例如：
+
+   > 同步知乎收藏��� 726416412 到 /Users/me/Obsidian/notes
+
+WorkBuddy 会自动处理 Cookie 提取和增量同步，全程无需打开终端。
 
 ## 命令行参数
 
