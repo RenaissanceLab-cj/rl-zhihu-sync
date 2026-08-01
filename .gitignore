@@ -1,0 +1,23 @@
+# Build
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# venv
+.venv/
+venv/
+
+# Cookies cache (personal)
+.zhihu_cookies_cache.json
